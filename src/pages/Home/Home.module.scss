@@ -1,0 +1,89 @@
+@use '../../styles/globals.scss' as *;
+
+.aboutPreview {
+  background: white;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.aboutImage {
+  border-radius: $radius-xl;
+  overflow: hidden;
+  box-shadow: $shadow-hover;
+
+  img,
+  :global(.image) {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+  }
+}
+
+.aboutContent {
+  .accent {
+    display: inline-block;
+    color: $primary;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    @include section-title;
+    text-align: left;
+  }
+
+  p {
+    color: $text-light;
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  a {
+    margin-top: 0.5rem;
+  }
+}
+
+.servicesPreview {
+  background: linear-gradient(180deg, #f8fcfe 0%, white 100%);
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.testimonials {
+  background: white;
+}
+
+.testimonialsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+  }
+}

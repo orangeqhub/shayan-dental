@@ -1,0 +1,19 @@
+@use '../../styles/globals.scss' as *;
+
+.services {
+  background: linear-gradient(180deg, white 0%, #f8fcfe 100%);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}

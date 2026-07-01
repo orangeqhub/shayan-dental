@@ -1,0 +1,344 @@
+@use '../../styles/globals.scss' as *;
+
+.profile {
+  background: white;
+}
+
+.profileGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: center;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.doctorImage {
+  border-radius: $radius-xl;
+  overflow: hidden;
+  box-shadow: $shadow-hover;
+
+  :global(.image) {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+  }
+}
+
+.profileContent {
+  .accent {
+    display: inline-block;
+    color: $primary;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    @include section-title;
+    text-align: left;
+  }
+
+  .credentials {
+    color: $primary;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    color: $text-light;
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+
+  .welcome {
+    font-weight: 500;
+    color: $text;
+  }
+}
+
+.specialInterests {
+  margin-top: 1.5rem;
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: $primary;
+    margin-bottom: 0.75rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem 1.5rem;
+
+    @media (max-width: $breakpoint-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  li {
+    position: relative;
+    padding-left: 1.25rem;
+    color: $text-light;
+    line-height: 1.6;
+
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: $primary;
+    }
+  }
+}
+
+.education {
+  background: linear-gradient(180deg, #f8fcfe 0%, white 100%);
+}
+
+.educationGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.educationContent {
+  .accent {
+    display: inline-block;
+    color: $primary;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    @include section-title;
+    text-align: left;
+  }
+
+  p {
+    color: $text-light;
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+}
+
+.educationImage {
+  border-radius: $radius-xl;
+  overflow: hidden;
+  box-shadow: $shadow;
+
+  :global(.image) {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+  }
+}
+
+.gallery {
+  background: white;
+}
+
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.galleryItem {
+  position: relative;
+  border-radius: $radius-md;
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 4 / 3;
+  background: #f5f9fb;
+
+  :global(.wrapper) {
+    width: 100%;
+    height: 100%;
+    min-height: unset;
+  }
+
+  :global(.image) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transition: transform 0.5s ease;
+  }
+
+  &:hover {
+    :global(.image) {
+      transform: scale(1.05);
+    }
+
+    .galleryOverlay {
+      opacity: 1;
+    }
+  }
+}
+
+.galleryItemFeatured {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  min-height: 220px;
+  background: white;
+  border: 1px solid $border;
+  box-shadow: $shadow;
+  cursor: default;
+
+  :global(.wrapper) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+  }
+
+  :global(.image) {
+    width: 100%;
+    height: auto;
+    max-height: 420px;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  &:hover :global(.image) {
+    transform: none;
+  }
+}
+
+.clinicGallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.clinicGalleryItem {
+  position: relative;
+  border-radius: $radius-md;
+  overflow: hidden;
+  cursor: pointer;
+  background: #f5f9fb;
+  border: 1px solid $border;
+  box-shadow: $shadow;
+
+  :global(.wrapper) {
+    width: 100%;
+    height: auto;
+    min-height: unset;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+    background: #f5f9fb;
+  }
+
+  :global(.image) {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center center;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover {
+    .galleryOverlay {
+      opacity: 1;
+    }
+  }
+}
+
+.galleryOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.25rem;
+  opacity: 0;
+  transition: opacity $transition;
+
+  span {
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+}
+
+.mission {
+  background: linear-gradient(180deg, #f8fcfe 0%, white 100%);
+}
+
+.missionGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+
+  @media (max-width: $breakpoint-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.missionCard {
+  @include glass-card;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  transition: all $transition;
+
+  &:hover {
+    box-shadow: $shadow-hover;
+    transform: translateY(-5px);
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $primary;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: $text-light;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  &.vision h3 {
+    color: $secondary;
+  }
+}

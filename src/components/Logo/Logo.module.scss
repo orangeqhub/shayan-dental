@@ -1,0 +1,98 @@
+@use '../../styles/globals.scss' as *;
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  z-index: 1001;
+  transition: transform $transition;
+  background: transparent;
+
+  &:hover {
+    transform: scale(1.02);
+  }
+}
+
+.image {
+  display: block;
+  width: auto;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.onHero .image {
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
+}
+
+.navbar.onHero {
+  .image {
+    height: 72px;
+    max-width: 140px;
+
+    @media (max-width: $breakpoint-md) {
+      height: 62px;
+      max-width: 120px;
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      height: 54px;
+      max-width: 100px;
+    }
+  }
+}
+
+.onDefault .image {
+  mix-blend-mode: normal;
+  filter: none;
+}
+
+.navbar.onDefault {
+  .image {
+    mix-blend-mode: screen;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+    height: 72px;
+    max-width: 140px;
+
+    @media (max-width: $breakpoint-md) {
+      height: 62px;
+      max-width: 120px;
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      height: 54px;
+      max-width: 100px;
+    }
+  }
+}
+
+.navbar {
+  .image {
+    height: 64px;
+    max-width: 250px;
+
+    @media (max-width: $breakpoint-md) {
+      height: 56px;
+      max-width: 210px;
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      height: 48px;
+      max-width: 175px;
+    }
+  }
+}
+
+.footer {
+  margin-bottom: 1rem;
+
+  .image {
+    height: 95px;
+    max-width: 320px;
+
+    @media (max-width: $breakpoint-sm) {
+      height: 78px;
+      max-width: 260px;
+    }
+  }
+}

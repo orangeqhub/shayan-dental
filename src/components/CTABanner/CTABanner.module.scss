@@ -1,0 +1,52 @@
+@use '../../styles/globals.scss' as *;
+
+.banner {
+  padding: 4rem 0;
+  background: linear-gradient(135deg, rgba($primary, 0.05) 0%, rgba($secondary, 0.08) 100%);
+}
+
+.container {
+  @include container;
+}
+
+.content {
+  @include glass-card;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: $gradient-primary;
+  border: none;
+
+  h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 800;
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    max-width: 550px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2.5rem;
+  background: white;
+  color: $primary;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all $transition;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  }
+}

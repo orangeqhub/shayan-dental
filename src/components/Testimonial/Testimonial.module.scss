@@ -1,0 +1,66 @@
+@use '../../styles/globals.scss' as *;
+
+.card {
+  @include glass-card;
+  padding: 2rem;
+  position: relative;
+  transition: all $transition;
+
+  &:hover {
+    box-shadow: $shadow-hover;
+  }
+}
+
+.quoteIcon {
+  font-size: 2rem;
+  color: rgba($primary, 0.2);
+  margin-bottom: 1rem;
+}
+
+.stars {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  color: #fbbf24;
+  font-size: 0.875rem;
+}
+
+.quote {
+  font-size: 1rem;
+  color: $text-light;
+  line-height: 1.8;
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: $gradient-primary;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.name {
+  display: block;
+  font-weight: 600;
+  color: $text;
+  font-size: 0.95rem;
+}
+
+.role {
+  display: block;
+  color: $text-muted;
+  font-size: 0.85rem;
+}

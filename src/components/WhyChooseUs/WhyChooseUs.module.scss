@@ -1,0 +1,61 @@
+@use '../../styles/globals.scss' as *;
+
+.section {
+  background: linear-gradient(180deg, white 0%, #f8fcfe 100%);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: $breakpoint-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  @include glass-card;
+  padding: 2rem;
+  text-align: center;
+  transition: all $transition;
+
+  &:hover {
+    box-shadow: $shadow-hover;
+
+    .iconWrapper {
+      transform: scale(1.1);
+    }
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: $text;
+    margin-bottom: 0.75rem;
+  }
+
+  p {
+    color: $text-light;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+}
+
+.iconWrapper {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: $gradient-primary;
+  color: white;
+  font-size: 1.5rem;
+  transition: transform $transition;
+}

@@ -1,0 +1,129 @@
+@use '../../styles/globals.scss' as *;
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: $navbar-height;
+  transition: all $transition;
+
+  &.scrolled,
+  &.innerPage {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+
+    .navLink,
+    .mobileToggle {
+      color: $text;
+    }
+
+    .navLink.active {
+      color: $primary;
+    }
+  }
+}
+
+.container {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.desktopNav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+
+  @media (max-width: $breakpoint-lg) {
+    display: none;
+  }
+}
+
+.navLink {
+  font-weight: 500;
+  color: white;
+  position: relative;
+  padding: 0.25rem 0;
+  transition: color $transition;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: $gradient-primary;
+    transition: width $transition;
+  }
+
+  &:hover::after,
+  &.active::after {
+    width: 100%;
+  }
+
+  &.active {
+    color: $secondary;
+  }
+}
+
+.ctaBtn {
+  @include gradient-btn;
+  padding: 0.625rem 1.5rem;
+  font-size: 0.875rem;
+}
+
+.mobileToggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: white;
+  cursor: pointer;
+  z-index: 1001;
+
+  @media (max-width: $breakpoint-lg) {
+    display: flex;
+  }
+}
+
+.mobileMenu {
+  position: absolute;
+  top: $navbar-height;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 1.5rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+
+  @media (min-width: $breakpoint-lg) {
+    display: none;
+  }
+}
+
+.mobileLink {
+  display: block;
+  padding: 1rem 0;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: $text;
+  border-bottom: 1px solid $border;
+
+  &.active {
+    color: $primary;
+  }
+}
+
+.mobileCta {
+  @include gradient-btn;
+  width: 100%;
+  margin-top: 1rem;
+  text-align: center;
+}
